@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Salon — Participants</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <header class="top">
+      <h1>Sondages</h1>
+      <a href="/animateur">Animateur</a>
+    </header>
+
+    <main id="auth" class="panel narrow">
+      <h2>Rejoindre le salon</h2>
+      <p class="muted">Choisissez un pseudo. Il reste le vôtre pour toute la session, même après une coupure.</p>
+      <form id="auth-form" class="stack">
+        <label>
+          Pseudo
+          <input id="pseudo" name="pseudo" maxlength="24" autocomplete="nickname" required>
+        </label>
+        <button class="primary" type="submit">Entrer</button>
+      </form>
+      <p id="auth-error" class="alert" hidden></p>
+    </main>
+
+    <main id="app" class="layout" hidden>
+      <aside class="stack">
+        <section class="card">
+          <div class="who">
+            <h2 id="me">Participant</h2>
+            <button id="leave" class="ghost" type="button">Quitter</button>
+          </div>
+          <p class="muted">Une seule salle à la fois.</p>
+          <div id="rooms" class="rooms"></div>
+          <p id="room-error" class="alert" hidden></p>
+        </section>
+        <section class="card">
+          <h2>Présents</h2>
+          <ul id="people" class="people"></ul>
+        </section>
+        <section class="card">
+          <h2>Messages privés</h2>
+          <ul id="messages" class="messages"></ul>
+          <p id="messages-empty" class="muted">Aucun message pour le moment.</p>
+        </section>
+      </aside>
+      <section id="poll" class="card">
+        <p class="muted">Choisissez une salle pour commencer.</p>
+      </section>
+    </main>
+
+    <p id="toast" class="toast" hidden></p>
+    <script src="/config.js"></script>
+    <script src="/vendor/socket.io.min.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/participant.js"></script>
+  </body>
+</html>

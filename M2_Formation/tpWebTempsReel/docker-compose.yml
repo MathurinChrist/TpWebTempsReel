@@ -1,0 +1,20 @@
+services:
+  server:
+    build: ./server
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: "3001"
+      ANIMATOR_TOKEN: ${ANIMATOR_TOKEN:-salon-demo}
+
+  client:
+    build: ./client
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      SOCKET_PORT: "3001"
+    depends_on:
+      - server

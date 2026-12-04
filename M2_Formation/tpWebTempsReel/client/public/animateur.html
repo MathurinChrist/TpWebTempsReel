@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Salon — Animateur</title>
+    <link rel="stylesheet" href="/css/style.css">
+  </head>
+  <body>
+    <header class="top">
+      <h1>Animateur</h1>
+      <a href="/">Participants</a>
+    </header>
+
+    <main id="auth" class="panel narrow">
+      <h2>Accès réservé</h2>
+      <p class="muted">Le token est celui de la variable d'environnement <code>ANIMATOR_TOKEN</code>.</p>
+      <form id="auth-form" class="stack">
+        <label>
+          Token
+          <input id="token" name="token" type="password" autocomplete="off" required>
+        </label>
+        <button class="primary" type="submit">Ouvrir l'espace</button>
+      </form>
+      <p id="auth-error" class="alert" hidden></p>
+    </main>
+
+    <div id="app" hidden>
+      <section class="panel form-card">
+        <h2>Ouvrir un sondage</h2>
+        <form id="open-form" class="stack">
+          <div class="two">
+            <label>
+              Salle
+              <select id="open-room" required></select>
+            </label>
+            <label>
+              Durée en secondes (optionnel)
+              <input id="duration" inputmode="numeric" placeholder="ex. 60">
+            </label>
+          </div>
+          <label>
+            Question
+            <input id="question" maxlength="200" required>
+          </label>
+          <div class="two">
+            <label>Choix 1<input id="choice-1" maxlength="80" required></label>
+            <label>Choix 2<input id="choice-2" maxlength="80" required></label>
+            <label>Choix 3<input id="choice-3" maxlength="80"></label>
+            <label>Choix 4<input id="choice-4" maxlength="80"></label>
+          </div>
+          <button class="primary" type="submit">Ouvrir le sondage</button>
+        </form>
+        <p id="open-feedback" hidden></p>
+      </section>
+
+      <section class="panel form-card">
+        <h2>Message à un participant</h2>
+        <form id="message-form" class="stack">
+          <div class="two">
+            <label>
+              Salle
+              <select id="message-room" required></select>
+            </label>
+            <label>
+              Participant
+              <select id="message-pseudo" required></select>
+            </label>
+          </div>
+          <label>
+            Message
+            <textarea id="message-text" maxlength="500" required></textarea>
+          </label>
+          <button class="primary" type="submit">Envoyer</button>
+        </form>
+        <p id="message-feedback" hidden></p>
+      </section>
+
+      <section class="grid board" id="room-cards"></section>
+    </div>
+
+    <script src="/config.js"></script>
+    <script src="/vendor/socket.io.min.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/animateur.js"></script>
+  </body>
+</html>
