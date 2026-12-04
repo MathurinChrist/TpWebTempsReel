@@ -4,7 +4,7 @@ Outil de sondages d'un salon de conférences. Les participants votent depuis leu
 
 ## Dépôt Git
 
-Lien du dépôt : à remplacer par l’URL HTTPS du dépôt distant avant le rendu.
+Lien du dépôt : https://github.com/MathurinChrist/TpWebTempsReel
 
 ## Lancement
 
